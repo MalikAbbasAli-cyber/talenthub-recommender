@@ -1,0 +1,121 @@
+role_id,title,required_skills,location,seniority,posted_date
+R001,Junior HR Coordinator,excel|labour law|payroll|recruitment,Islamabad,junior,2025-10-01
+R002,Mid HR Coordinator,labour law|payroll|recruitment|tableau,Remote,mid,2025-12-22
+R003,Junior Marketing Executive,content writing|copywriting|excel|social media,Remote,junior,2025-09-06
+R004,Junior Finance Officer,accounting|excel|sql|tax,Lahore,junior,2025-11-28
+R005,Mid HR Coordinator,communication|excel|labour law,Lahore,mid,2025-08-06
+R006,Junior Finance Officer,accounting|auditing|sql|tax,Rawalpindi,junior,2025-11-19
+R007,Mid Marketing Executive,excel|google analytics|seo,Islamabad,mid,2026-02-21
+R008,Mid Software Engineer,docker|git|rest apis,Karachi,mid,2026-03-03
+R009,Senior Marketing Executive,excel|seo|social media,Islamabad,senior,2026-01-25
+R010,Mid HR Coordinator,labour law|onboarding|payroll|recruitment|seo,Islamabad,mid,2026-02-09
+R011,Mid Marketing Executive,content writing|excel|google analytics,Rawalpindi,mid,2025-07-20
+R012,Mid Finance Officer,financial modelling|sql|tax,Islamabad,mid,2025-10-11
+R013,Junior Data Analyst,machine learning|python|spark|statistics,Lahore,junior,2026-01-13
+R014,Junior Data Analyst,machine learning|pandas|statistics,Karachi,junior,2026-02-26
+R015,Mid Marketing Executive,content writing|copywriting|google analytics|seo,Karachi,mid,2025-12-22
+R016,Lead Marketing Executive,content writing|copywriting|recruitment|seo|social media,Lahore,lead,2026-03-14
+R017,Junior Marketing Executive,content writing|excel|python|seo,Peshawar,junior,2025-09-20
+R018,Mid HR Coordinator,labour law|onboarding|payroll,Lahore,mid,2025-08-16
+R019,Senior Finance Officer,accounting|auditing|excel|sql,Peshawar,senior,2025-07-26
+R020,Senior HR Coordinator,communication|labour law|payroll|recruitment,Lahore,senior,2025-12-22
+R021,Mid Marketing Executive,content writing|excel|google analytics|seo,Rawalpindi,mid,2026-01-16
+R022,Mid Software Engineer,java|javascript|react|rest apis,Remote,mid,2025-09-24
+R023,Mid HR Coordinator,communication|content writing|labour law|payroll|recruitment,Rawalpindi,mid,2026-02-21
+R024,Senior Data Analyst,pandas|sql|tableau,Islamabad,senior,2026-02-07
+R025,Junior Finance Officer,accounting|auditing|financial modelling|tax,Rawalpindi,junior,2025-10-17
+R026,Lead HR Coordinator,excel|labour law|onboarding|payroll,Rawalpindi,lead,2025-09-10
+R027,Junior Marketing Executive,content writing|copywriting|google analytics,Rawalpindi,junior,2026-02-08
+R028,Senior HR Coordinator,excel|onboarding|payroll|recruitment,Lahore,senior,2026-01-18
+R029,Junior Data Analyst,python|sql|statistics,Peshawar,junior,2025-08-21
+R030,Junior Finance Officer,accounting|excel|financial modelling|sql,Rawalpindi,junior,2025-09-15
+R031,Junior Marketing Executive,content writing|copywriting|python|social media,Lahore,junior,2025-11-23
+R032,Mid Marketing Executive,content writing|excel|google analytics|python,Rawalpindi,mid,2025-12-01
+R033,Junior HR Coordinator,communication|excel|onboarding|recruitment,Karachi,junior,2025-08-19
+R034,Junior Finance Officer,accounting|financial modelling|sql|tax,Islamabad,junior,2026-04-11
+R035,Mid Marketing Executive,copywriting|seo|social media,Islamabad,mid,2025-10-25
+R036,Mid Finance Officer,accounting|excel|sql,Lahore,mid,2025-10-23
+R037,Senior HR Coordinator,communication|excel|labour law|onboarding,Karachi,senior,2025-07-19
+R038,Senior Data Analyst,machine learning|pandas|python|statistics,Karachi,senior,2026-03-20
+R039,Mid Software Engineer,auditing|docker|java|python,Lahore,mid,2025-09-09
+R040,Junior Data Analyst,docker|machine learning|pandas|python|spark,Karachi,junior,2026-04-23
+R041,Junior Marketing Executive,copywriting|google analytics|social media,Lahore,junior,2025-11-26
+R042,Senior Software Engineer,docker|java|javascript|rest apis,Islamabad,senior,2026-03-20
+R043,Junior Software Engineer,docker|git|java|react|spark,Islamabad,junior,2025-08-23
+R044,Mid HR Coordinator,communication|excel|labour law|recruitment,Islamabad,mid,2025-08-19
+R045,Lead Software Engineer,git|java|react,Rawalpindi,lead,2026-02-26
+R046,Lead Data Analyst,python|sql|statistics|tableau,Lahore,lead,2026-03-03
+R047,Mid Data Analyst,excel|spark|sql|statistics,Rawalpindi,mid,2025-12-10
+R048,Mid Software Engineer,git|react|rest apis,Lahore,mid,2025-07-10
+R049,Mid HR Coordinator,communication|labour law|onboarding|statistics,Lahore,mid,2026-04-10
+R050,Senior Finance Officer,accounting|excel|financial modelling|tax,Karachi,senior,2025-10-26
+R051,Junior HR Coordinator,communication|excel|labour law|onboarding,Karachi,junior,2026-04-07
+R052,Junior Software Engineer,git|python|react|rest apis,Rawalpindi,junior,2026-03-19
+R053,Mid Software Engineer,docker|java|python,Rawalpindi,mid,2026-03-13
+R054,Junior Data Analyst,machine learning|python|sql|statistics,Lahore,junior,2026-01-23
+R055,Mid Software Engineer,docker|excel|javascript|python|react,Lahore,mid,2026-01-18
+R056,Mid Finance Officer,auditing|excel|financial modelling|sql,Rawalpindi,mid,2025-12-07
+R057,Senior HR Coordinator,labour law|onboarding|python|recruitment,Rawalpindi,senior,2025-07-08
+R058,Senior Software Engineer,git|java|javascript|react,Karachi,senior,2025-10-25
+R059,Mid Marketing Executive,copywriting|excel|seo|social media,Karachi,mid,2026-02-05
+R060,Senior Marketing Executive,content writing|google analytics|seo,Islamabad,senior,2026-03-01
+R061,Junior Software Engineer,excel|java|javascript|rest apis,Lahore,junior,2025-12-15
+R062,Mid HR Coordinator,communication|excel|java|payroll,Peshawar,mid,2026-01-29
+R063,Junior Finance Officer,auditing|excel|tax,Islamabad,junior,2025-07-07
+R064,Senior Data Analyst,python|sql|statistics|tableau,Peshawar,senior,2025-11-18
+R065,Senior HR Coordinator,excel|labour law|onboarding|payroll,Islamabad,senior,2025-11-30
+R066,Senior HR Coordinator,communication|excel|payroll,Lahore,senior,2026-03-25
+R067,Senior Data Analyst,python|spark|statistics,Lahore,senior,2025-10-02
+R068,Lead HR Coordinator,communication|excel|labour law|onboarding|statistics,Islamabad,lead,2025-09-07
+R069,Junior HR Coordinator,excel|labour law|onboarding|recruitment,Peshawar,junior,2025-10-14
+R070,Lead HR Coordinator,excel|onboarding|payroll|recruitment|tax,Lahore,lead,2025-08-21
+R071,Mid Software Engineer,docker|git|react,Remote,mid,2025-12-15
+R072,Mid Marketing Executive,content writing|excel|python|seo|social media,Rawalpindi,mid,2026-01-09
+R073,Mid Finance Officer,accounting|auditing|financial modelling,Peshawar,mid,2026-02-26
+R074,Junior Marketing Executive,content writing|copywriting|google analytics|seo,Remote,junior,2026-04-18
+R075,Junior Marketing Executive,excel|seo|social media,Lahore,junior,2025-07-23
+R076,Junior Marketing Executive,content writing|copywriting|excel|seo,Islamabad,junior,2025-09-13
+R077,Junior Finance Officer,auditing|excel|tax,Karachi,junior,2025-09-29
+R078,Mid Marketing Executive,content writing|copywriting|google analytics|spark,Lahore,mid,2025-09-13
+R079,Senior Finance Officer,accounting|sql|tax,Remote,senior,2026-03-06
+R080,Mid Data Analyst,pandas|statistics|tableau,Lahore,mid,2025-08-11
+R081,Mid Data Analyst,spark|sql|statistics|tableau,Rawalpindi,mid,2025-07-09
+R082,Mid HR Coordinator,auditing|excel|labour law|onboarding|recruitment,Islamabad,mid,2026-03-16
+R083,Mid HR Coordinator,git|labour law|onboarding|payroll|recruitment,Karachi,mid,2026-04-15
+R084,Junior Finance Officer,auditing|financial modelling|sql|tax,Remote,junior,2025-09-06
+R085,Senior Data Analyst,auditing|machine learning|spark|sql,Islamabad,senior,2025-10-08
+R086,Junior Marketing Executive,copywriting|google analytics|seo,Karachi,junior,2025-11-28
+R087,Senior Data Analyst,pandas|python|spark,Remote,senior,2025-12-05
+R088,Senior Software Engineer,excel|git|java|python|react,Islamabad,senior,2026-04-24
+R089,Mid Software Engineer,docker|java|rest apis|tableau,Islamabad,mid,2025-10-30
+R090,Senior Data Analyst,machine learning|python|seo|statistics,Karachi,senior,2025-07-04
+R091,Junior HR Coordinator,communication|excel|labour law|onboarding,Karachi,junior,2025-11-04
+R092,Senior Finance Officer,accounting|excel|financial modelling,Islamabad,senior,2025-12-14
+R093,Senior Software Engineer,docker|python|react|rest apis,Karachi,senior,2025-12-03
+R094,Senior Finance Officer,auditing|excel|sql|tax,Lahore,senior,2025-12-01
+R095,Mid Data Analyst,machine learning|pandas|python|react,Peshawar,mid,2026-04-03
+R096,Senior Finance Officer,accounting|financial modelling|sql,Peshawar,senior,2026-02-28
+R097,Lead Finance Officer,auditing|excel|financial modelling|sql,Karachi,lead,2025-09-14
+R098,Mid Software Engineer,docker|git|python|react|rest apis,Lahore,mid,2025-10-15
+R099,Senior HR Coordinator,excel|labour law|recruitment,Rawalpindi,senior,2026-01-17
+R100,Senior Software Engineer,docker|git|react|rest apis,Lahore,senior,2025-11-01
+R101,Mid Data Analyst,python|spark|sql|statistics,Islamabad,mid,2025-11-06
+R102,Lead Finance Officer,accounting|auditing|sql,Karachi,lead,2025-08-20
+R103,Mid HR Coordinator,excel|onboarding|payroll|recruitment,Islamabad,mid,2025-09-15
+R104,Mid Software Engineer,git|python|react,Lahore,mid,2026-02-08
+R105,Junior Data Analyst,spark|sql|statistics,Islamabad,junior,2026-03-10
+R106,Junior HR Coordinator,communication|excel|labour law|payroll|social media,Rawalpindi,junior,2026-02-21
+R107,Senior Finance Officer,accounting|auditing|tax,Rawalpindi,senior,2025-10-01
+R108,Mid Data Analyst,machine learning|spark|statistics,Karachi,mid,2025-08-10
+R109,Mid Marketing Executive,content writing|copywriting|excel|seo,Karachi,mid,2025-08-17
+R110,Junior Software Engineer,git|machine learning|python|rest apis,Islamabad,junior,2025-10-27
+R111,Mid HR Coordinator,labour law|onboarding|payroll|recruitment,Peshawar,mid,2025-12-03
+R112,Senior Software Engineer,git|python|rest apis,Peshawar,senior,2026-03-25
+R113,Senior Finance Officer,auditing|financial modelling|sql|tax,Rawalpindi,senior,2026-03-27
+R114,Junior Finance Officer,accounting|auditing|excel|sql,Karachi,junior,2025-07-01
+R115,Mid Software Engineer,git|java|python,Lahore,mid,2026-01-29
+R116,Mid Finance Officer,accounting|excel|tax,Islamabad,mid,2025-09-28
+R117,Mid Data Analyst,machine learning|pandas|spark|tableau,Lahore,mid,2025-08-29
+R118,Mid Marketing Executive,copywriting|google analytics|social media|spark,Islamabad,mid,2025-12-14
+R119,Mid Marketing Executive,content writing|excel|google analytics,Peshawar,mid,2025-07-11
+R120,Mid HR Coordinator,excel|labour law|recruitment,Remote,mid,2025-10-09

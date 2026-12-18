@@ -1,0 +1,301 @@
+candidate_id,skills,location,seniority,years_experience
+C0001,copywriting|machine learning|python|spark|tableau,Karachi,lead,0
+C0002,content writing|copywriting|social media,Karachi,junior,10
+C0003,excel|machine learning|seo|social media,Karachi,mid,0
+C0004,accounting|auditing|financial modelling|sql,Lahore,mid,0
+C0005,auditing|excel|financial modelling|seo|tax,Lahore,junior,14
+C0006,excel|labour law|onboarding,Lahore,junior,12
+C0007,machine learning|pandas|python|statistics|tableau,Karachi,lead,10
+C0008,content writing|copywriting|seo|social media,Islamabad,junior,12
+C0009,docker|git|python|react|rest apis,Peshawar,mid,1
+C0010,pandas|python|spark|sql|statistics,Karachi,senior,1
+C0011,accounting|auditing|excel|sql,Rawalpindi,junior,4
+C0012,communication|excel|labour law|payroll|recruitment,Lahore,mid,0
+C0013,copywriting|google analytics|seo|tax,Islamabad,lead,13
+C0014,content writing|copywriting|excel,Remote,mid,0
+C0015,content writing|google analytics|social media|sql,Peshawar,junior,8
+C0016,copywriting|google analytics|seo,Remote,junior,12
+C0017,excel|sql|tax,Rawalpindi,lead,11
+C0018,machine learning|sql|statistics|tableau,Islamabad,junior,3
+C0019,communication|onboarding|payroll,Islamabad,mid,7
+C0020,accounting|auditing|financial modelling|sql|tax,Islamabad,junior,8
+C0021,accounting|excel|financial modelling|sql|tax,Islamabad,mid,11
+C0022,docker|javascript|python|react|rest apis,Islamabad,lead,6
+C0023,machine learning|python|seo|sql|statistics|tableau,Remote,mid,4
+C0024,communication|excel|labour law|payroll|recruitment,Islamabad,lead,11
+C0025,copywriting|excel|google analytics|onboarding|seo|social media,Islamabad,junior,13
+C0026,excel|pandas|seo|social media,Karachi,mid,7
+C0027,accounting|auditing|excel|financial modelling|tax,Lahore,senior,0
+C0028,communication|excel|labour law|onboarding|recruitment,Karachi,mid,7
+C0029,accounting|excel|financial modelling|sql|tax,Karachi,junior,13
+C0030,accounting|auditing|excel|javascript|sql|tax,Peshawar,senior,14
+C0031,accounting|auditing|excel|financial modelling|tax,Karachi,mid,6
+C0032,docker|git|javascript|react|rest apis,Lahore,mid,2
+C0033,git|machine learning|spark|statistics,Karachi,lead,8
+C0034,auditing|communication|excel|financial modelling,Lahore,junior,12
+C0035,communication|excel|payroll|recruitment,Rawalpindi,junior,14
+C0036,pandas|spark|statistics,Lahore,junior,0
+C0037,communication|excel|labour law|machine learning|onboarding|recruitment,Islamabad,mid,4
+C0038,excel|labour law|payroll,Karachi,junior,7
+C0039,docker|java|javascript|react|rest apis|seo,Rawalpindi,mid,1
+C0040,content writing|copywriting|excel|google analytics,Islamabad,junior,13
+C0041,machine learning|pandas|recruitment|sql|statistics|tableau,Rawalpindi,mid,1
+C0042,excel|google analytics|social media,Peshawar,junior,9
+C0043,copywriting|excel|google analytics,Rawalpindi,mid,13
+C0044,java|react|rest apis,Karachi,junior,10
+C0045,python|spark|sql|tableau,Peshawar,senior,11
+C0046,labour law|payroll|recruitment,Islamabad,mid,3
+C0047,accounting|excel|financial modelling|sql,Karachi,mid,12
+C0048,excel|labour law|onboarding|payroll|recruitment,Rawalpindi,senior,6
+C0049,excel|seo|social media,Islamabad,mid,0
+C0050,copywriting|excel|google analytics|labour law|seo,Karachi,junior,5
+C0051,communication|content writing|excel|google analytics|seo|social media,Peshawar,senior,5
+C0052,machine learning|pandas|spark|sql|tableau,Rawalpindi,junior,7
+C0053,accounting|docker|git|react,Lahore,junior,3
+C0054,excel|sql|tax,Rawalpindi,mid,6
+C0055,excel|financial modelling|sql,Lahore,junior,6
+C0056,docker|machine learning|spark|tableau,Karachi,junior,4
+C0057,accounting|excel|python|tax,Lahore,senior,10
+C0058,machine learning|python|spark|sql|statistics,Karachi,junior,4
+C0059,copywriting|excel|seo|social media,Islamabad,senior,11
+C0060,copywriting|excel|google analytics,Karachi,lead,3
+C0061,excel|labour law|onboarding|payroll|recruitment,Karachi,mid,12
+C0062,content writing|copywriting|google analytics|social media,Karachi,senior,5
+C0063,git|javascript|python|react|rest apis,Islamabad,senior,0
+C0064,communication|labour law|recruitment,Lahore,lead,2
+C0065,accounting|financial modelling|sql|tax,Lahore,junior,12
+C0066,docker|javascript|react,Islamabad,junior,13
+C0067,communication|excel|onboarding|payroll|recruitment,Rawalpindi,mid,3
+C0068,git|java|python|react,Lahore,mid,9
+C0069,machine learning|pandas|python|sql|tableau,Karachi,junior,8
+C0070,auditing|excel|financial modelling,Rawalpindi,mid,2
+C0071,content writing|excel|google analytics|seo,Karachi,junior,6
+C0072,machine learning|python|spark|tableau,Lahore,lead,10
+C0073,content writing|financial modelling|sql|tax,Karachi,junior,14
+C0074,machine learning|python|spark|sql|statistics,Lahore,junior,12
+C0075,copywriting|excel|social media,Lahore,junior,1
+C0076,auditing|excel|financial modelling|java|sql|tax,Lahore,junior,3
+C0077,docker|git|machine learning|python,Remote,junior,6
+C0078,docker|java|javascript|python|rest apis,Lahore,junior,2
+C0079,accounting|auditing|sql|tax,Lahore,junior,8
+C0080,content writing|copywriting|excel|google analytics|social media,Lahore,junior,0
+C0081,communication|excel|labour law|onboarding,Karachi,mid,1
+C0082,accounting|financial modelling|sql|tax,Islamabad,mid,0
+C0083,excel|pandas|python|sql|tableau,Lahore,junior,4
+C0084,communication|excel|labour law|onboarding|recruitment,Lahore,junior,11
+C0085,content writing|copywriting|excel|google analytics,Remote,junior,2
+C0086,content writing|copywriting|google analytics|social media,Lahore,junior,14
+C0087,machine learning|python|tableau,Lahore,junior,4
+C0088,docker|java|python|react|rest apis,Remote,senior,0
+C0089,content writing|copywriting|excel|seo,Lahore,lead,5
+C0090,communication|excel|labour law|machine learning|onboarding|payroll,Islamabad,lead,11
+C0091,accounting|auditing|financial modelling|tax,Islamabad,mid,1
+C0092,communication|excel|labour law|onboarding|recruitment,Islamabad,mid,1
+C0093,communication|labour law|onboarding|payroll|recruitment,Islamabad,junior,12
+C0094,docker|java|python|react,Lahore,senior,8
+C0095,communication|excel|labour law|onboarding|payroll,Karachi,senior,5
+C0096,docker|git|javascript|python|rest apis|seo,Karachi,senior,11
+C0097,docker|git|java|javascript|react,Islamabad,senior,12
+C0098,content writing|google analytics|seo|social media,Lahore,mid,5
+C0099,content writing|excel|google analytics|pandas,Islamabad,senior,8
+C0100,pandas|python|sql,Remote,senior,0
+C0101,communication|excel|labour law|onboarding|payroll,Islamabad,junior,4
+C0102,pandas|python|spark|sql|statistics,Karachi,lead,8
+C0103,communication|excel|onboarding|payroll|recruitment,Rawalpindi,junior,2
+C0104,pandas|python|spark,Karachi,lead,14
+C0105,copywriting|google analytics|social media,Lahore,senior,14
+C0106,content writing|copywriting|excel|google analytics|machine learning|social media,Karachi,junior,3
+C0107,google analytics|seo|social media,Rawalpindi,mid,5
+C0108,copywriting|excel|google analytics|seo|social media,Peshawar,junior,2
+C0109,accounting|auditing|excel|financial modelling|sql,Lahore,senior,7
+C0110,content writing|copywriting|google analytics|seo|social media,Karachi,senior,1
+C0111,java|machine learning|python|rest apis,Peshawar,mid,5
+C0112,content writing|excel|seo,Remote,senior,8
+C0113,accounting|financial modelling|sql|tax,Rawalpindi,junior,9
+C0114,accounting|excel|financial modelling|sql|tax,Rawalpindi,junior,8
+C0115,accounting|auditing|excel|onboarding|sql|tax,Rawalpindi,mid,3
+C0116,auditing|excel|financial modelling|sql|tax,Rawalpindi,junior,11
+C0117,pandas|python|spark|sql|tableau,Lahore,mid,10
+C0118,pandas|spark|sql|statistics|tableau,Remote,junior,11
+C0119,docker|git|java,Remote,mid,7
+C0120,machine learning|spark|sql,Lahore,mid,13
+C0121,auditing|excel|financial modelling|sql|tax,Karachi,senior,5
+C0122,content writing|copywriting|excel|google analytics|recruitment|seo,Peshawar,junior,12
+C0123,content writing|copywriting|excel|seo|social media|tax,Remote,senior,3
+C0124,accounting|excel|sql|tax,Islamabad,mid,3
+C0125,onboarding|payroll|recruitment,Lahore,junior,7
+C0126,accounting|auditing|sql|statistics,Karachi,mid,8
+C0127,spark|sql|tableau,Rawalpindi,mid,11
+C0128,copywriting|excel|google analytics,Lahore,junior,4
+C0129,accounting|auditing|excel|sql|tableau|tax,Remote,mid,13
+C0130,content writing|excel|google analytics|social media,Remote,junior,4
+C0131,auditing|content writing|excel|financial modelling,Peshawar,mid,8
+C0132,accounting|auditing|financial modelling|sql|tax,Karachi,mid,13
+C0133,machine learning|pandas|python|sql,Rawalpindi,mid,8
+C0134,accounting|excel|financial modelling|sql|tax,Rawalpindi,senior,10
+C0135,content writing|excel|google analytics|seo,Lahore,junior,13
+C0136,git|java|javascript|react|rest apis,Lahore,lead,14
+C0137,copywriting|excel|google analytics|javascript,Lahore,senior,7
+C0138,machine learning|pandas|python|sql,Karachi,lead,6
+C0139,docker|git|java,Lahore,senior,2
+C0140,accounting|auditing|financial modelling|tax,Karachi,junior,8
+C0141,excel|onboarding|payroll,Rawalpindi,mid,13
+C0142,docker|java|rest apis|sql,Rawalpindi,junior,7
+C0143,git|java|rest apis,Islamabad,senior,5
+C0144,auditing|python|sql|tax,Islamabad,mid,1
+C0145,communication|excel|labour law|payroll|recruitment,Peshawar,junior,5
+C0146,communication|onboarding|payroll|recruitment,Lahore,lead,3
+C0147,machine learning|pandas|sql|tableau,Rawalpindi,junior,14
+C0148,java|python|react|spark,Karachi,mid,7
+C0149,communication|excel|labour law|onboarding|recruitment,Lahore,senior,2
+C0150,sql|statistics|tableau,Islamabad,junior,1
+C0151,communication|excel|onboarding|payroll|recruitment,Rawalpindi,mid,12
+C0152,docker|git|python,Islamabad,senior,13
+C0153,communication|labour law|onboarding|payroll|spark,Karachi,junior,11
+C0154,git|javascript|rest apis,Rawalpindi,mid,1
+C0155,accounting|auditing|excel|financial modelling|tax,Islamabad,junior,1
+C0156,content writing|copywriting|google analytics|seo|social media,Islamabad,mid,2
+C0157,excel|spark|statistics|tableau,Lahore,junior,11
+C0158,accounting|auditing|excel|financial modelling|sql,Islamabad,lead,11
+C0159,accounting|financial modelling|sql|tax,Peshawar,senior,12
+C0160,content writing|copywriting|excel|java|seo|social media,Islamabad,junior,1
+C0161,communication|excel|onboarding|payroll|recruitment,Lahore,junior,2
+C0162,excel|google analytics|social media,Lahore,mid,13
+C0163,accounting|excel|financial modelling|payroll|tax,Lahore,senior,13
+C0164,auditing|sql|tax,Islamabad,mid,10
+C0165,accounting|auditing|excel|sql|tax,Karachi,junior,1
+C0166,communication|labour law|onboarding|payroll|recruitment,Peshawar,junior,1
+C0167,auditing|java|javascript|react|rest apis,Islamabad,lead,0
+C0168,machine learning|spark|statistics,Islamabad,mid,10
+C0169,docker|git|onboarding|python|react|rest apis,Peshawar,senior,12
+C0170,python|spark|sql|statistics|tableau,Lahore,mid,9
+C0171,machine learning|pandas|statistics|tableau,Islamabad,lead,3
+C0172,spark|sql|statistics,Islamabad,junior,11
+C0173,copywriting|excel|google analytics|seo,Karachi,junior,0
+C0174,copywriting|excel|social media,Karachi,lead,12
+C0175,content writing|copywriting|excel|google analytics|seo,Lahore,lead,13
+C0176,auditing|sql|tax,Remote,junior,10
+C0177,google analytics|seo|social media|sql,Lahore,mid,13
+C0178,copywriting|machine learning|sql|statistics|tableau,Rawalpindi,mid,8
+C0179,communication|onboarding|payroll,Lahore,mid,7
+C0180,accounting|auditing|excel|financial modelling|pandas,Rawalpindi,junior,4
+C0181,excel|onboarding|payroll|recruitment,Rawalpindi,senior,13
+C0182,machine learning|pandas|python|sql|statistics|tax,Islamabad,junior,10
+C0183,auditing|excel|financial modelling|pandas,Rawalpindi,senior,2
+C0184,content writing|excel|google analytics|seo,Karachi,junior,14
+C0185,excel|sql|tax,Islamabad,junior,0
+C0186,accounting|sql|tax,Lahore,mid,8
+C0187,pandas|python|statistics,Karachi,junior,2
+C0188,docker|git|javascript|react|rest apis,Lahore,mid,9
+C0189,java|javascript|rest apis,Karachi,junior,6
+C0190,docker|git|java|machine learning|python|react,Karachi,lead,6
+C0191,content writing|copywriting|excel|seo|social media|spark,Karachi,senior,10
+C0192,excel|google analytics|javascript|social media,Islamabad,senior,11
+C0193,content writing|excel|google analytics|social media,Lahore,junior,5
+C0194,docker|java|javascript|react|recruitment|rest apis,Lahore,junior,14
+C0195,communication|excel|labour law|recruitment,Rawalpindi,mid,7
+C0196,machine learning|python|spark|sql|statistics,Islamabad,mid,2
+C0197,java|javascript|python|react|rest apis,Rawalpindi,junior,0
+C0198,machine learning|pandas|statistics,Lahore,junior,3
+C0199,financial modelling|git|javascript|python|rest apis,Lahore,mid,10
+C0200,communication|labour law|recruitment,Islamabad,junior,8
+C0201,excel|git|javascript|python|react|rest apis,Karachi,mid,5
+C0202,excel|payroll|recruitment,Remote,junior,7
+C0203,accounting|auditing|financial modelling|java,Islamabad,junior,12
+C0204,content writing|excel|java|seo|social media,Remote,mid,8
+C0205,accounting|financial modelling|tax,Islamabad,mid,0
+C0206,java|javascript|rest apis,Remote,junior,0
+C0207,copywriting|google analytics|seo|social media,Remote,mid,7
+C0208,communication|excel|labour law|payroll|recruitment,Islamabad,senior,6
+C0209,docker|git|javascript|python|react,Karachi,mid,12
+C0210,content writing|excel|google analytics,Remote,mid,8
+C0211,docker|java|python|react|rest apis,Peshawar,lead,11
+C0212,copywriting|excel|google analytics|seo|social media,Remote,mid,8
+C0213,copywriting|excel|google analytics,Lahore,senior,5
+C0214,accounting|auditing|financial modelling|sql|tax,Islamabad,senior,9
+C0215,content writing|copywriting|excel|google analytics|social media,Peshawar,junior,9
+C0216,java|python|react,Lahore,mid,10
+C0217,machine learning|spark|sql|statistics|tableau,Lahore,mid,2
+C0218,pandas|python|spark|statistics|tableau,Lahore,lead,9
+C0219,auditing|labour law|sql|tax,Lahore,mid,4
+C0220,communication|excel|labour law|onboarding|recruitment,Islamabad,junior,11
+C0221,pandas|python|spark|statistics,Karachi,mid,11
+C0222,accounting|auditing|excel|sql|tax,Islamabad,junior,9
+C0223,communication|excel|seo|social media,Karachi,senior,14
+C0224,java|javascript|python|react|rest apis,Peshawar,mid,8
+C0225,copywriting|excel|google analytics|social media,Lahore,senior,0
+C0226,content writing|git|python|rest apis,Lahore,senior,9
+C0227,auditing|communication|excel|labour law|onboarding|recruitment,Rawalpindi,mid,11
+C0228,accounting|sql|tax,Remote,mid,1
+C0229,accounting|auditing|excel|financial modelling|tax,Karachi,senior,1
+C0230,pandas|social media|sql|tableau,Rawalpindi,senior,4
+C0231,accounting|auditing|financial modelling|sql|tax,Islamabad,senior,12
+C0232,communication|labour law|onboarding|payroll,Islamabad,junior,7
+C0233,excel|machine learning|pandas|python|sql,Lahore,mid,14
+C0234,copywriting|seo|social media,Remote,junior,13
+C0235,accounting|auditing|financial modelling|sql|tax,Karachi,senior,8
+C0236,content writing|copywriting|excel|seo|social media,Islamabad,mid,10
+C0237,copywriting|google analytics|labour law|seo|social media,Peshawar,mid,4
+C0238,accounting|financial modelling|sql,Rawalpindi,junior,1
+C0239,git|javascript|react|rest apis,Peshawar,junior,5
+C0240,content writing|excel|seo,Rawalpindi,senior,8
+C0241,python|spark|sql|statistics|tableau|tax,Lahore,junior,2
+C0242,accounting|excel|financial modelling|java|sql|tax,Remote,junior,3
+C0243,machine learning|python|spark|statistics|tableau,Rawalpindi,senior,0
+C0244,content writing|copywriting|excel|seo|social media,Karachi,senior,11
+C0245,content writing|google analytics|seo,Remote,junior,13
+C0246,machine learning|python|spark|sql|statistics,Islamabad,junior,12
+C0247,excel|google analytics|seo,Islamabad,lead,5
+C0248,accounting|auditing|excel|financial modelling|sql,Karachi,senior,8
+C0249,copywriting|excel|google analytics,Rawalpindi,mid,14
+C0250,pandas|social media|spark|sql|statistics,Islamabad,junior,8
+C0251,pandas|python|spark|tableau,Lahore,junior,4
+C0252,auditing|excel|financial modelling|sql|tax,Karachi,junior,5
+C0253,spark|statistics|tableau,Rawalpindi,senior,10
+C0254,docker|git|javascript|react|rest apis,Rawalpindi,junior,6
+C0255,copywriting|excel|google analytics,Peshawar,junior,12
+C0256,pandas|python|sql|tableau,Lahore,senior,12
+C0257,content writing|copywriting|excel|react|seo|social media,Peshawar,lead,0
+C0258,payroll|spark|statistics|tableau,Lahore,senior,10
+C0259,machine learning|pandas|python|spark|sql,Remote,mid,5
+C0260,accounting|excel|financial modelling|sql|tax,Karachi,mid,7
+C0261,content writing|copywriting|google analytics,Islamabad,mid,3
+C0262,labour law|machine learning|python|sql,Peshawar,junior,5
+C0263,git|java|rest apis,Lahore,mid,4
+C0264,excel|labour law|onboarding|payroll|recruitment,Islamabad,mid,0
+C0265,communication|labour law|onboarding|recruitment,Islamabad,mid,11
+C0266,accounting|auditing|financial modelling|sql|tax,Karachi,senior,2
+C0267,accounting|financial modelling|sql|tax,Islamabad,lead,5
+C0268,git|java|javascript|python|rest apis,Rawalpindi,junior,2
+C0269,communication|content writing|seo|social media,Islamabad,mid,2
+C0270,accounting|auditing|financial modelling|sql|tax,Lahore,junior,5
+C0271,content writing|docker|git|javascript|python|rest apis,Lahore,mid,13
+C0272,auditing|sql|statistics|tableau,Lahore,junior,14
+C0273,pandas|spark|sql|statistics|tableau,Rawalpindi,junior,5
+C0274,communication|labour law|onboarding|payroll|recruitment,Islamabad,senior,7
+C0275,auditing|communication|excel|financial modelling|sql|tax,Lahore,mid,14
+C0276,accounting|auditing|excel|financial modelling|sql|tax,Rawalpindi,senior,3
+C0277,accounting|auditing|financial modelling|sql,Karachi,junior,14
+C0278,google analytics|seo|social media,Islamabad,junior,1
+C0279,financial modelling|spark|sql|tableau,Islamabad,mid,3
+C0280,git|spark|sql|tableau,Rawalpindi,junior,5
+C0281,docker|git|react|sql,Lahore,junior,0
+C0282,auditing|excel|git|tax,Lahore,lead,12
+C0283,content writing|excel|seo|social media,Karachi,junior,12
+C0284,accounting|excel|tax,Rawalpindi,junior,5
+C0285,excel|financial modelling|tax,Lahore,mid,12
+C0286,excel|labour law|payroll,Lahore,mid,11
+C0287,python|statistics|tableau,Islamabad,mid,12
+C0288,auditing|financial modelling|tax,Lahore,mid,12
+C0289,accounting|auditing|excel|tax,Rawalpindi,senior,8
+C0290,accounting|auditing|labour law|sql|tax,Lahore,junior,1
+C0291,communication|onboarding|payroll,Islamabad,mid,13
+C0292,docker|git|python|react,Karachi,mid,9
+C0293,labour law|onboarding|payroll|recruitment,Remote,senior,13
+C0294,java|python|react|rest apis,Islamabad,mid,14
+C0295,accounting|financial modelling|sql|tax,Lahore,mid,2
+C0296,auditing|financial modelling|labour law|tax,Karachi,junior,6
+C0297,communication|excel|payroll,Rawalpindi,junior,2
+C0298,accounting|auditing|excel|financial modelling|tax,Karachi,junior,0
+C0299,git|java|javascript|rest apis|social media,Karachi,senior,14
+C0300,machine learning|sql|statistics|tableau,Remote,junior,13

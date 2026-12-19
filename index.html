@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalentHub Job Recommender</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--text:#1b2433;--muted:#5b6678;--accent:#1f4fd8;--line:#e2e6ee;--code:#f0f2f7;--ok:#13795b;--okbg:#e3f5ee;--soon:#6b5b00;--soonbg:#fff4cc}
+@media (prefers-color-scheme:dark){:root{--bg:#0e121a;--card:#161c28;--text:#e6eaf2;--muted:#9aa5b8;--accent:#7aa2ff;--line:#273044;--code:#1d2535;--ok:#5fd3a8;--okbg:#12362b;--soon:#f2d675;--soonbg:#3a3213}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+header h1{font-size:2rem;margin:0 0 6px}
+header p{margin:0;color:var(--muted)}
+.tag{display:inline-block;margin-top:14px;padding:3px 10px;border-radius:99px;background:var(--okbg);color:var(--ok);font-size:.8rem;font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-top:20px}
+h2{font-size:1.2rem;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.85rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.pill{padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:600}
+.done{background:var(--okbg);color:var(--ok)}.plan{background:var(--soonbg);color:var(--soon)}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;font-size:.85rem;margin:0}
+code{font-family:Consolas,Menlo,monospace}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+a{color:var(--accent)}
+footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>TalentHub Job Recommender</h1>
+<p>Ranks open roles for a candidate profile, so consultants start from a shortlist instead of a blank page.</p>
+<span class="tag">Task 1 of 6 complete · sample data only</span>
+</header>
+
+<section>
+<h2>Sample data at a glance</h2>
+<div class="stats">
+<div class="stat"><b>300</b><span>candidates</span></div>
+<div class="stat"><b>120</b><span>open roles</span></div>
+<div class="stat"><b>4,000</b><span>applications</span></div>
+<div class="stat"><b>seed 42</b><span>fully reproducible</span></div>
+</div>
+</section>
+
+<section>
+<h2>How recommendations are judged</h2>
+<p>A recommendation is good if the roles a candidate is actually hired into appear near the top of the list.</p>
+<ul>
+<li><b>precision@5</b>: share of the top 5 roles that are relevant.</li>
+<li><b>recall@10</b>: share of all relevant roles found in the top 10.</li>
+</ul>
+<p>A role is relevant if the candidate applied in the test period (on or after 2026-07-01) and was hired. Training data never includes the test period.</p>
+</section>
+
+<section>
+<h2>Baseline to beat</h2>
+<p>The popularity baseline ranks roles by training applications and shows everyone the same list.</p>
+<div class="scroll"><table>
+<tr><th>Model</th><th>precision@5</th><th>recall@10</th><th>Candidates scored</th></tr>
+<tr><td>Popularity baseline</td><td>0.018</td><td>0.195</td><td>157</td></tr>
+</table></div>
+<p style="margin-bottom:0;color:var(--muted);font-size:.9rem">Hires are sparse (about 13% of applications), so results are noisy. The data is generated, so scores show method quality, not real-world performance.</p>
+</section>
+
+<section>
+<h2>Project status</h2>
+<div class="scroll"><table>
+<tr><th>#</th><th>Task</th><th>Status</th></tr>
+<tr><td>1</td><td>Sample data generator and ranking metrics</td><td><span class="pill done">Done</span></td></tr>
+<tr><td>2</td><td>Popularity baseline and collaborative filtering</td><td><span class="pill plan">Planned</span></td></tr>
+<tr><td>3</td><td>Content features and cold-start candidates</td><td><span class="pill plan">Planned</span></td></tr>
+<tr><td>4</td><td>Tuning and architecture decision record</td><td><span class="pill plan">Planned</span></td></tr>
+<tr><td>5</td><td>Cached FastAPI service with logging</td><td><span class="pill plan">Planned</span></td></tr>
+<tr><td>6</td><td>Model card, quality review and handover</td><td><span class="pill plan">Planned</span></td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Run it yourself</h2>
+<pre><code>git clone https://github.com/MalikAbbasAli-cyber/talenthub-recommender.git
+cd talenthub-recommender
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python src/generate_data.py --seed 42
+python src/popularity_baseline.py</code></pre>
+<p style="margin-bottom:0"><a href="https://github.com/MalikAbbasAli-cyber/talenthub-recommender">View the repository on GitHub</a></p>
+</section>
+
+<footer>Built by Malik Abbas Ali · Machine Learning internship project for TalentHub Recruiters (Ezitech)</footer>
+</div>
+</body>
+</html>

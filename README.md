@@ -1,91 +1,78 @@
-# PureDrop Dairy: Milk Price Prediction
+# TalentHub Job Recommender
 
-Machine learning project for PureDrop Dairy: forecasting milk selling prices
-end to end (data, model, FastAPI deployment).
+An end-to-end job recommender for **TalentHub Recruiters**. It ranks open roles for a candidate profile, so consultants start from a ranked shortlist instead of a blank page.
 
-## Status
-**Task 3 of 6:** time-series feature engineering. (Tasks 1-2 done)
+> All data in this project is **generated sample data**. No real candidates, employers or jobs are used.
+
+## How to run the data generator
+
+```bash
+git clone https://github.com/MalikAbbasAli-cyber/talenthub-recommender.git
+cd talenthub-recommender
+
+python -m venv .venv
+# Windows: .venv\Scripts\activate    Mac/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+
+python src/generate_data.py --seed 42     # regenerates data/*.csv identically
+python src/popularity_baseline.py         # prints the baseline metrics
+```
+
+`src/generate_data.py` uses a fixed seed (default 42), so running it twice produces identical files in `data/`.
+
+## Project status
 
 | # | Task | Status |
 |---|------|--------|
-| 1 | Repo, data, initial notebook | Done |
-| 2 | Baseline linear regression | Done |
-| 3 | Time-series feature engineering | Done |
-| 4 | Compare advanced regressors | Planned |
-| 5 | FastAPI service + free deployment | Planned |
-| 6 | Model card and hand-over | Planned |
+| 1 | Sample data generator and ranking metrics | Done |
+| 2 | Popularity baseline and collaborative filtering | Planned |
+| 3 | Content features and cold-start candidates | Planned |
+| 4 | Tuning and architecture decision record | Planned |
+| 5 | Cached FastAPI service with logging | Planned |
+| 6 | Model card, quality review and handover | Planned |
 
-## Project structure
+## Repository structure
+
 ```
-pure-drop-milk-price/
-├── README.md
+talenthub-recommender/
+├── data/                       # generated CSVs
+│   ├── candidates.csv
+│   ├── roles.csv
+│   └── applications.csv
+├── docs/
+│   └── metrics_note.md         # how recommendations are judged
+├── src/
+│   ├── generate_data.py        # seeded sample data generator
+│   ├── metrics.py              # precision@k, recall@k
+│   └── popularity_baseline.py  # baseline to beat
 ├── requirements.txt
-├── .gitignore
-├── data/
-│   └── milk_prices.csv        # clean copy: columns date, price
-├── scripts/
-│   └── download_data.py       # fetches data and saves the CSV
-└── notebooks/
-    ├── 01_eda.ipynb           # summary stats + price-over-time plots
-    ├── 02_baseline_model.ipynb  # baseline linear regression + evaluation
-    └── 03_time_series_features.ipynb  # calendar, seasonality, lag, rolling features
+└── README.md
 ```
 
-## How to run
-```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows  (Mac/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
-python scripts/download_data.py
-jupyter notebook notebooks/01_eda.ipynb
-```
+## Data
 
-## What the notebook shows
-- Shape, column types and missing values
-- Summary statistics (count, mean, std, min, quartiles, max, skewness) and date range
-- Line chart of daily price over time, plus a monthly-average chart
+| Table | Rows | Fields |
+|-------|------|--------|
+| `candidates.csv` | 300 | `candidate_id`, `skills` (pipe-separated), `location`, `seniority`, `years_experience` |
+| `roles.csv` | 120 | `role_id`, `title`, `required_skills`, `location`, `seniority`, `posted_date` |
+| `applications.csv` | 4,000 | `application_id`, `candidate_id`, `role_id`, `applied_date`, `hired` (0/1), `split` (train/test) |
 
-## Baseline model results (Task 2)
-Chronological 80/20 split (no shuffling), feature: days since start.
+- Skills come from five families (data, software, finance, marketing, HR) with shared and cross-family skills.
+- Candidates mostly apply within their own family, and some roles are far more visible than others.
+- The chance of being hired rises with fit: skill overlap (60%), location (20%), seniority (20%).
+- Applications are split by date: before 2026-07-01 is **train**, on or after is **test**.
 
-| Metric | Value |
-|--------|-------|
-| MAE | 0.0265 |
-| RMSE | 0.0307 |
-| R2 | -0.2796 |
+## Evaluation
 
-The baseline beats a naive "predict the training mean" model on MAE (0.0265 vs
-0.0527), but R2 is negative: a straight line cannot capture the yearly
-seasonality in the data. Task 3 adds time-series features to fix this.
+A role is **relevant** for a candidate if they applied in the test period and were hired. Metrics: **precision@5** and **recall@10**. Full definitions are in [`docs/metrics_note.md`](docs/metrics_note.md).
 
-## Feature engineering results (Task 3)
-Same linear regression, same chronological 80/20 split; only the features change.
+| Model | precision@5 | recall@10 | Candidates scored |
+|-------|-------------|-----------|-------------------|
+| Popularity baseline (seed 42) | 0.018 | 0.195 | 157 |
 
-| Feature set | MAE | RMSE | R2 |
-|-------------|-----|------|----|
-| Baseline (day_num) | 0.0267 | 0.0309 | -0.3161 |
-| + Calendar | 0.0180 | 0.0214 | 0.3693 |
-| + Seasonality (sin/cos) | 0.0081 | 0.0102 | 0.8570 |
-| + Lags | 0.0081 | 0.0102 | 0.8568 |
-| All features | 0.0082 | 0.0103 | 0.8541 |
-
-Seasonality features gave almost all of the improvement. Lag and rolling
-features did not help on this synthetic data (noise is independent day to
-day); they should be re-tested on real data. Engineered data is saved to
-`data/milk_features.csv` for Task 4.
-
-## Data note (important)
-The UCI "Milk Production" page linked in the brief is an HTML page, not a
-downloadable CSV, and the well-known dataset of that name holds monthly milk
-*production*, not price. So `scripts/download_data.py`:
-
-1. tries to download the real data, and
-2. if that fails, generates a **synthetic daily price series**
-   (trend + yearly seasonality + noise, fixed seed) for 2022-01-01 to 2026-10-31.
-
-**The data in `data/milk_prices.csv` is synthetic.** It is a stand-in so the
-pipeline runs end to end, and can be replaced with PureDrop's real sales
-history (same two columns: `date`, `price`) without changing the notebook.
+The popularity baseline ranks roles by training applications and shows the same list to everyone. A recommender must beat it.
 
 ## Author
-Malik Abbas Ali. Ezitech internship, Task 1.
+
+Malik Abbas Ali, Machine Learning internship project for TalentHub Recruiters (Ezitech).
+'@ | Set-Content -Path README.md -Encoding UTF8

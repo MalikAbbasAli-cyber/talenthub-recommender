@@ -37,7 +37,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
 <header>
 <h1>TalentHub Job Recommender</h1>
 <p>Ranks open roles for a candidate profile, so consultants start from a shortlist instead of a blank page.</p>
-<span class="tag">Task 1 of 6 complete · sample data only</span>
+<span class="tag">Tasks 1 and 2 of 6 complete · sample data only</span>
 </header>
 
 <section>
@@ -61,13 +61,15 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
 </section>
 
 <section>
-<h2>Baseline to beat</h2>
-<p>The popularity baseline ranks roles by training applications and shows everyone the same list.</p>
+<h2>Results: baseline vs collaborative filtering</h2>
+<p>Both models are scored on the same test period and the same 157 candidates. The popularity baseline shows everyone the same most-applied roles. Collaborative filtering says two roles are similar when the same candidates applied to them, and scores roles from the ones a candidate already applied to.</p>
 <div class="scroll"><table>
 <tr><th>Model</th><th>precision@5</th><th>recall@10</th><th>Candidates scored</th></tr>
 <tr><td>Popularity baseline</td><td>0.018</td><td>0.195</td><td>157</td></tr>
+<tr><td><b>Item-item collaborative filtering</b> (min_support = 2)</td><td><b>0.089</b></td><td><b>0.484</b></td><td>157</td></tr>
 </table></div>
-<p style="margin-bottom:0;color:var(--muted);font-size:.9rem">Hires are sparse (about 13% of applications), so results are noisy. The data is generated, so scores show method quality, not real-world performance.</p>
+<p><b>Measured gain:</b> about 5 times more correct roles in the top 5, and about 2.5 times more of a candidate’s hires found in the top 10. It also beat the baseline on 5 other data seeds.</p>
+<p style="margin-bottom:0;color:var(--muted);font-size:.9rem">Similarity is built from the 2,222 training applications only. Hires are sparse (about 13% of applications), so results are noisy. The data is generated, so scores show method quality, not real-world performance. Candidates with no applications (cold start) are Task 3.</p>
 </section>
 
 <section>
@@ -75,7 +77,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
 <div class="scroll"><table>
 <tr><th>#</th><th>Task</th><th>Status</th></tr>
 <tr><td>1</td><td>Sample data generator and ranking metrics</td><td><span class="pill done">Done</span></td></tr>
-<tr><td>2</td><td>Popularity baseline and collaborative filtering</td><td><span class="pill plan">Planned</span></td></tr>
+<tr><td>2</td><td>Popularity baseline and collaborative filtering</td><td><span class="pill done">Done</span></td></tr>
 <tr><td>3</td><td>Content features and cold-start candidates</td><td><span class="pill plan">Planned</span></td></tr>
 <tr><td>4</td><td>Tuning and architecture decision record</td><td><span class="pill plan">Planned</span></td></tr>
 <tr><td>5</td><td>Cached FastAPI service with logging</td><td><span class="pill plan">Planned</span></td></tr>
@@ -91,7 +93,8 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python src/generate_data.py --seed 42
-python src/popularity_baseline.py</code></pre>
+python src/popularity_baseline.py
+python src/evaluate_models.py</code></pre>
 <p style="margin-bottom:0"><a href="https://github.com/MalikAbbasAli-cyber/talenthub-recommender">View the repository on GitHub</a></p>
 </section>
 

@@ -37,7 +37,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
 <header>
 <h1>TalentHub Job Recommender</h1>
 <p>Ranks open roles for a candidate profile, so consultants start from a shortlist instead of a blank page.</p>
-<span class="tag">Tasks 1 to 3 of 6 complete · sample data only</span>
+<span class="tag">Tasks 1 to 4 of 6 complete · sample data only</span>
 </header>
 
 <section>
@@ -77,13 +77,26 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
 </section>
 
 <section>
+<h2>Tuning and the architecture decision</h2>
+<p>48 settings were tried with 3-fold cross-validation inside the training period and every result is logged. The chosen setting is the simplest one within one standard error of the best score, and the test period was scored once after the settings were locked.</p>
+<div class="scroll"><table>
+<tr><th>Approach</th><th>CV score</th><th>Test precision@5</th><th>Test recall@10</th></tr>
+<tr><td><b>Hybrid CF + content (chosen)</b></td><td>0.346</td><td>0.110</td><td>0.648</td></tr>
+<tr><td>Task 3 hand-picked settings</td><td>0.339</td><td>0.122</td><td>0.649</td></tr>
+<tr><td>SVD instead of item-item CF</td><td>0.337</td><td>0.103</td><td>0.629</td></tr>
+<tr><td>Rule-based matcher</td><td>0.214</td><td>0.087</td><td>0.370</td></tr>
+</table></div>
+<p style="margin-bottom:0;color:var(--muted);font-size:.9rem">Tuning gave no measurable gain over the Task 3 settings (the difference is within noise on 157 candidates), and settings were not changed after seeing the test result. The saved model records its settings and a data-version hash. See the tuning log and the architecture decision record in the repository.</p>
+</section>
+
+<section>
 <h2>Project status</h2>
 <div class="scroll"><table>
 <tr><th>#</th><th>Task</th><th>Status</th></tr>
 <tr><td>1</td><td>Sample data generator and ranking metrics</td><td><span class="pill done">Done</span></td></tr>
 <tr><td>2</td><td>Popularity baseline and collaborative filtering</td><td><span class="pill done">Done</span></td></tr>
 <tr><td>3</td><td>Content features and cold-start candidates</td><td><span class="pill done">Done</span></td></tr>
-<tr><td>4</td><td>Tuning and architecture decision record</td><td><span class="pill plan">Planned</span></td></tr>
+<tr><td>4</td><td>Tuning and architecture decision record</td><td><span class="pill done">Done</span></td></tr>
 <tr><td>5</td><td>Cached FastAPI service with logging</td><td><span class="pill plan">Planned</span></td></tr>
 <tr><td>6</td><td>Model card, quality review and handover</td><td><span class="pill plan">Planned</span></td></tr>
 </table></div>
@@ -99,7 +112,8 @@ pip install -r requirements.txt
 python src/generate_data.py --seed 42
 python src/popularity_baseline.py
 python src/evaluate_models.py
-python src/evaluate_task3.py</code></pre>
+python src/evaluate_task3.py
+python src/tune.py</code></pre>
 <p style="margin-bottom:0"><a href="https://github.com/MalikAbbasAli-cyber/talenthub-recommender">View the repository on GitHub</a></p>
 </section>
 

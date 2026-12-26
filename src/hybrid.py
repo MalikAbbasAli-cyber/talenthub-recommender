@@ -12,10 +12,12 @@ from recommenders import ItemKNN
 
 
 class Hybrid:
-    def __init__(self, weights, min_support=2):
+    def __init__(self, weights, min_support=2, cf_model="knn", n_components=10):
         self.w = dict(cf=1.0, skill=0.0, location=0.0, seniority=0.0)
         self.w.update(weights)
         self.min_support = min_support
+        self.cf_model = cf_model            # "knn" (item-item, default) or "svd" (alternative)
+        self.n_components = n_components
 
     def fit(self, train, roles, candidates_df, content=None):
         self.roles = list(roles.role_id)
@@ -23,7 +25,13 @@ class Hybrid:
         self.cands = list(candidates_df.candidate_id)
         self.cdf = candidates_df.reset_index(drop=True)
         self.knn = ItemKNN(self.min_support).fit(train, roles, self.cands)
-        cf = self.knn.M @ self.knn.sim
+        if self.cf_model == "svd":
+            from sklearn.decomposition import TruncatedSVD
+            k = min(self.n_components, min(self.knn.M.shape) - 1)
+            svd = TruncatedSVD(n_components=k, random_state=0).fit(self.knn.M)
+            cf = np.clip(svd.inverse_transform(svd.transform(self.knn.M)), 0, None)
+        else:
+            cf = self.knn.M @ self.knn.sim
         top = cf.max(axis=1, keepdims=True)
         self.cf = np.divide(cf, top, out=np.zeros_like(cf), where=top > 0)  # 0..1, 0 if no history
         self.content = content if content is not None else content_matrices(self.cdf, roles)

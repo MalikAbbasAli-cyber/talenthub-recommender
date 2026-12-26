@@ -1,0 +1,9 @@
+approach,setting,mean,std
+rule_based,min_overlap=0.0,0.192522,0.044799
+rule_based,min_overlap=0.25,0.202455,0.040388
+rule_based,min_overlap=0.5,0.214223,0.035511
+svd_hybrid,n_components=5,0.326655,0.010986
+svd_hybrid,n_components=10,0.337177,0.022115
+svd_hybrid,n_components=20,0.331442,0.038746
+svd_hybrid,n_components=40,0.316134,0.020547
+item_knn_hybrid (chosen),chosen settings,0.346187,0.038768

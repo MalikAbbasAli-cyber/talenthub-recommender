@@ -1,0 +1,7 @@
+approach,test_precision@5,test_recall@10,candidates,fit_seconds,recommend_all_seconds
+item_knn_hybrid (chosen),0.109554,0.647558,157,0.090764,0.003551
+"task3_settings (min_support 2, skill 4, loc/sen 1)",0.122293,0.649469,157,0.120454,0.00375
+svd_hybrid (n_components=10),0.103185,0.629299,157,0.102925,0.00469
+rule_based (min_overlap=0.5),0.086624,0.37017,157,0.096348,0.00374
+cf_only (Task 2),0.089172,0.484289,157,0.09573,0.004958
+"sensitivity: recall@10-only choice (min_support 3, skill 8, loc/sen 0)",0.112102,0.621338,157,,

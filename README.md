@@ -19,6 +19,8 @@ python src/popularity_baseline.py         # prints the baseline metrics
 python src/evaluate_models.py             # popularity vs collaborative filtering
 python src/evaluate_task3.py              # content features + cold start (Task 3)
 python tests/test_cold_start.py           # a candidate with no history still gets a list
+python src/tune.py                        # Task 4: tuning log, alternatives, saved model
+python tests/test_model_io.py             # saved model loads and matches the data version
 ```
 
 `src/generate_data.py` uses a fixed seed (default 42), so running it twice produces identical files in `data/`.
@@ -32,7 +34,7 @@ To open the notebook: `pip install jupyter` and open `notebooks/02_baseline_vs_c
 | 1 | Sample data generator and ranking metrics | Done |
 | 2 | Popularity baseline and collaborative filtering | Done |
 | 3 | Content features and cold-start candidates | Done |
-| 4 | Tuning and architecture decision record | Planned |
+| 4 | Tuning and architecture decision record | Done |
 | 5 | Cached FastAPI service with logging | Planned |
 | 6 | Model card, quality review and handover | Planned |
 
@@ -45,10 +47,18 @@ talenthub-recommender/
 │   ├── roles.csv
 │   └── applications.csv
 ├── docs/
-│   └── metrics_note.md            # how recommendations are judged
+│   ├── metrics_note.md            # how recommendations are judged
+│   ├── tuning_log.csv             # every setting tried, every fold, chosen row marked
+│   ├── alternatives_log.csv       # rule-based and SVD alternatives
+│   ├── final_comparison.csv       # test period, scored once
+│   └── adr/0001-hybrid-recommender.md   # architecture decision record
+├── models/
+│   ├── hybrid_v1.joblib           # final model
+│   └── hybrid_v1_meta.json        # settings, data version, metrics, package versions
 ├── notebooks/
 │   ├── 02_baseline_vs_cf.ipynb    # baseline vs collaborative filtering
-│   └── 03_content_and_cold_start.ipynb  # content features and cold start
+│   ├── 03_content_and_cold_start.ipynb  # content features and cold start
+│   └── 04_tuning_and_decision.ipynb     # tuning table, alternatives, saved model
 ├── src/
 │   ├── generate_data.py           # seeded sample data generator
 │   ├── metrics.py                 # precision@k, recall@k
@@ -57,9 +67,13 @@ talenthub-recommender/
 │   ├── evaluate_models.py         # popularity vs collaborative filtering
 │   ├── features.py                # skill, location, seniority match scores
 │   ├── hybrid.py                  # CF + content hybrid, cold-start entry points
+│   ├── rule_based.py              # alternative: rule-based matcher
+│   ├── tune.py                    # cross-validation, tuning log, final model
+│   ├── model_store.py             # save/load model with settings and data version
 │   └── evaluate_task3.py          # validation-based weights, test comparison, cold start
 ├── tests/
-│   └── test_cold_start.py         # no-history candidates get a ranked list
+│   ├── test_cold_start.py         # no-history candidates get a ranked list
+│   └── test_model_io.py           # saved model loads and matches the data version
 ├── index.html                     # project landing page
 ├── requirements.txt
 └── README.md
@@ -163,11 +177,49 @@ How to read it:
 - The size of the gain moves a lot from seed to seed (for example hybrid recall@10 ranges from 0.529 to 0.669), so quote the mean and range rather than a single number. Gains of about 0.01 in precision@5 should not be read as real differences.
 - The data is generated, so this measures stability of the method across samples, not performance on real TalentHub candidates.
 
+## Tuning and architecture decision (Task 4)
+
+**Cross-validation.** Three expanding-window folds inside the training period (fit before April, May, June 2026; validate on that month; 45, 33 and 36 hired candidates). The test period is never used for tuning. 48 settings were tried: `min_support` {1, 2, 3}, skill weight {1, 2, 4, 8}, location and seniority weight {0, 0.5, 1, 2}. The score is the mean over folds of (precision@5 + recall@10) / 2. The selection rule was fixed before running: the simplest setting within one standard error of the best.
+
+**Tuning log:** [`docs/tuning_log.csv`](docs/tuning_log.csv) has every setting with its three fold scores, mean, standard deviation, and the chosen row marked (`chosen = True`). The same log is shown in `notebooks/04_tuning_and_decision.ipynb`.
+
+| Setting | Best CV mean over the other settings |
+|---------|------|
+| Skill weight 1 / 2 / 4 / 8 | 0.318 / 0.332 / 0.350 / 0.343 |
+| Location and seniority weight 0 / 0.5 / 1 / 2 | 0.321 / 0.346 / 0.350 / 0.331 |
+| min_support 1 / 2 / 3 | 0.350 / 0.342 / 0.346 |
+
+Gains flatten at skill weight 4 and a small location and seniority weight; `min_support` makes no real difference.
+
+**Chosen settings:** `min_support = 3`, skill weight 4, location and seniority weight 0.5 (CV mean 0.346, std 0.039; the best mean was 0.350 with a standard error of 0.008, and 4 of 48 settings were within one standard error).
+
+| Approach | CV score | Test precision@5 | Test recall@10 |
+|----------|----------|------------------|----------------|
+| **Hybrid CF + content (chosen)** | 0.346 | 0.110 | 0.648 |
+| Task 3 hand-picked settings | 0.339 (rank 7 of 48) | 0.122 | 0.649 |
+| SVD instead of item-item CF | 0.337 | 0.103 | 0.629 |
+| Rule-based matcher | 0.214 | 0.087 | 0.370 |
+
+**Honest result:** tuning did not produce a measurable gain. The chosen settings and the Task 3 settings are within noise of each other on 157 test candidates (precision@5 0.110 vs 0.122, recall@10 0.648 vs 0.649), and the settings were not changed after seeing the test result. Selecting on recall@10 alone would pick a different setting (skill weight 8, no location or seniority), so the choice depends on the metric.
+
+**Architecture decision record:** [`docs/adr/0001-hybrid-recommender.md`](docs/adr/0001-hybrid-recommender.md) compares the hybrid with a rule-based matcher and an SVD model on cost, accuracy and maintenance.
+
+**Saved model:** `models/hybrid_v1.joblib` with `models/hybrid_v1_meta.json`, which records the settings, the data version (sha256 of the three CSV files, id `aad9d2cec6e6`), the training cutoff, CV and test metrics, package versions and the git commit. Load it with:
+
+```python
+import sys; sys.path.insert(0, "src")
+from model_store import load_model
+model, meta = load_model()
+model.recommend_one("C0001", k=5)                       # known candidate
+model.recommend_one(None, {"skills": "python|sql", "location": "Lahore", "seniority": "junior"}, k=5)   # new profile
+```
+
+To rebuild the model with your own Python and package versions (the results are deterministic), run `python src/tune.py`. `python tests/test_model_io.py` checks that the saved model loads and that the data has not changed since it was saved.
+
 ## Roadmap
 
-1. Tuning and an architecture decision record
-2. FastAPI service with caching, health check and request logging
-3. Model card and handover documentation
+1. FastAPI service with caching, health check and request logging
+2. Model card, quality review and handover documentation
 
 ## Author
 

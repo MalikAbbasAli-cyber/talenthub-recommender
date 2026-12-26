@@ -1,0 +1,41 @@
+{
+  "model_file": "hybrid_v1.joblib",
+  "saved_on": "2026-12-26",
+  "model_class": "Hybrid",
+  "settings": {
+    "min_support": 3,
+    "weights": {
+      "cf": 1.0,
+      "skill": 4.0,
+      "location": 0.5,
+      "seniority": 0.5
+    },
+    "location_and_seniority_share_one_weight": true
+  },
+  "training_cutoff": "applications before 2026-07-01 (train split)",
+  "data_version": {
+    "id": "aad9d2cec6e6",
+    "files": {
+      "candidates.csv": "716338046acf910264cd26dadcb95d83f73e656e8afb827f28404510408386e1",
+      "roles.csv": "ae6bf7ba203024eacb0aecc35230793c8f8256f8cdc3b93ed46c4f45e7775fc8",
+      "applications.csv": "bba0769e8a835dcc523111d87a0eef2b4faa83e7127f04786b3b9c5c49186e1e"
+    }
+  },
+  "metrics": {
+    "cv_mean_score": 0.3462,
+    "cv_std": 0.0388,
+    "test_precision@5": 0.1096,
+    "test_recall@10": 0.6476,
+    "test_candidates": 157
+  },
+  "versions": {
+    "python": "3.13.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "git_commit": "c9be75e",
+  "tuning_log": "docs/tuning_log.csv",
+  "selection_rule": "simplest setting within 1 SE of best CV mean"
+}

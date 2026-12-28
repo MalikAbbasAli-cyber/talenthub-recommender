@@ -79,3 +79,28 @@ class Hybrid:
             i = self.knn.ci[candidate_id]
             return [self.roles[j] for j in np.argsort(-self.scores()[i], kind="stable")[:k]]
         return self.recommend_profile(profile or {}, k)
+
+    def explain_rank(self, candidate_id=None, profile=None, k=10):
+        """Top-k roles with the score and its parts (collaborative, skill, location, seniority).
+        Known candidate id -> uses their history and profile. Otherwise uses the given profile
+        (content features only). Used by the API so consultants can see why a role was ranked."""
+        if candidate_id is not None and candidate_id in self.knn.ci:
+            i = self.knn.ci[candidate_id]
+            cf = self.cf[i]
+            content = {key: m[i] for key, m in self.content.items()}
+            s = self._combine(cf, content)
+            s[self.knn.M[i] > 0] = -1e9
+        else:
+            p = pd.DataFrame([{"skills": (profile or {}).get("skills", ""), "location": (profile or {}).get("location", ""),
+                               "seniority": (profile or {}).get("seniority", "")}])
+            if isinstance(p.loc[0, "skills"], (list, tuple, set)):
+                p.loc[0, "skills"] = "|".join(p.loc[0, "skills"])
+            cf = np.zeros(len(self.roles))
+            content = {key: m[0] for key, m in content_matrices(p, self.roles_df).items()}
+            s = self._combine(cf, content)
+        out = []
+        for j in np.argsort(-s, kind="stable")[:k]:
+            out.append({"role_id": self.roles[j], "score": float(s[j]), "collaborative": float(cf[j]),
+                        "skill_overlap": float(content["skill"][j]), "location_match": float(content["location"][j]),
+                        "seniority_match": float(content["seniority"][j])})
+        return out

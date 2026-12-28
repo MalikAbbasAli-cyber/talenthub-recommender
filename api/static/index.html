@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalentHub Job Recommender</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--text:#1b2433;--muted:#5b6678;--accent:#1f4fd8;--line:#e2e6ee;--ok:#13795b;--okbg:#e3f5ee;--warn:#8a5a00;--warnbg:#fff4cc;--err:#a3262a;--errbg:#fde8e8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e121a;--card:#161c28;--text:#e6eaf2;--muted:#9aa5b8;--accent:#7aa2ff;--line:#273044;--ok:#5fd3a8;--okbg:#12362b;--warn:#f2d675;--warnbg:#3a3213;--err:#ff9a9d;--errbg:#3a1618}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:32px 18px 56px}
+h1{font-size:1.7rem;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:16px}
+h2{font-size:1.05rem;margin:0 0 10px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+.hit{background:var(--okbg);color:var(--ok)}.miss{background:var(--warnbg);color:var(--warn)}
+.status{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.error{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--errbg);color:var(--err)}
+.warn{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--warnbg);color:var(--warn)}
+.scroll{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+a{color:var(--accent)}.links{margin-top:14px;font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>TalentHub Job Recommender</h1>
+<p class="sub">Enter a candidate id to see a ranked shortlist of open roles. Sample data only.</p>
+
+<section>
+<h2>Candidate with history</h2>
+<div class="row">
+<div><label for="cid">Candidate id (C0001 to C0300)</label><input id="cid" value="C0001" maxlength="5" autocomplete="off"></div>
+<div><label for="k">Roles to show</label><select id="k"><option>3</option><option selected>5</option><option>10</option></select></div>
+<button id="go">Get recommendations</button>
+</div>
+</section>
+
+<section>
+<h2>New candidate (no history)</h2>
+<div class="row">
+<div><label for="skills">Skills (comma separated)</label><input id="skills" value="python, sql, pandas" size="28"></div>
+<div><label for="loc">Location</label><select id="loc"></select></div>
+<div><label for="sen">Seniority</label><select id="sen"><option>junior</option><option>mid</option><option>senior</option><option>lead</option></select></div>
+<button id="gop">Get recommendations</button>
+</div>
+</section>
+
+<section id="out" hidden>
+<div id="status" class="status"></div>
+<div id="msg"></div>
+<div class="scroll"><table id="tbl" hidden><thead><tr><th>#</th><th>Role</th><th>Title</th><th>Location</th><th>Level</th><th>Score</th><th>Why (skill / location / level / collaborative)</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<p class="links"><a href="/docs">API docs</a> · <a href="/health">Health check</a></p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const LOCS = ["Islamabad","Karachi","Lahore","Peshawar","Rawalpindi","Remote"];
+LOCS.forEach(l => { const o = document.createElement("option"); o.textContent = l; $("loc").appendChild(o); });
+
+function note(cls, text) { const d = document.createElement("div"); d.className = cls; d.textContent = text; $("msg").replaceChildren(d); }
+
+function show(data, res, ms) {
+  $("out").hidden = false; $("msg").replaceChildren();
+  const st = $("status"); st.replaceChildren();
+  const xc = res.headers.get("X-Cache");
+  if (xc === "HIT" || xc === "MISS") {
+    const p = document.createElement("span"); p.className = "pill " + (xc === "HIT" ? "hit" : "miss");
+    p.textContent = xc === "HIT" ? "served from cache" : "computed (not cached before)"; st.appendChild(p);
+  }
+  st.appendChild(document.createTextNode(" " + ms.toFixed(0) + " ms in your browser · server " + (res.headers.get("X-Process-Time-ms") || "?") + " ms · model " + data.model_version));
+  if (data.warnings && data.warnings.length) note("warn", data.warnings.join(" "));
+  const body = $("tbl").querySelector("tbody"); body.replaceChildren();
+  data.recommendations.forEach(r => {
+    const tr = document.createElement("tr");
+    const why = "skills " + Math.round(r.why.skill_overlap * 100) + "% / location " + (r.why.location_match ? "yes" : "no") + " / level " + (r.why.seniority_match === 1 ? "same" : r.why.seniority_match > 0 ? "close" : "no") + " / collab " + r.why.collaborative.toFixed(2);
+    [r.rank, r.role_id, r.title, r.location, r.seniority, r.score.toFixed(2), why].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+    body.appendChild(tr);
+  });
+  $("tbl").hidden = false;
+}
+
+async function call(btn, url, opts) {
+  btn.disabled = true; const t0 = performance.now();
+  try {
+    const res = await fetch(url, opts); const data = await res.json();
+    $("out").hidden = false; $("status").replaceChildren();
+    if (!res.ok) { $("tbl").hidden = true; note("error", data.message + (data.hint ? " " + data.hint : "")); return; }
+    show(data, res, performance.now() - t0);
+  } catch (e) { $("out").hidden = false; $("tbl").hidden = true; note("error", "Could not reach the API. Is the server running?"); }
+  finally { btn.disabled = false; }
+}
+
+$("go").onclick = () => call($("go"), "/recommend/" + encodeURIComponent($("cid").value.trim().toUpperCase()) + "?k=" + $("k").value);
+$("cid").addEventListener("keydown", e => { if (e.key === "Enter") $("go").click(); });
+$("gop").onclick = () => call($("gop"), "/recommend/profile", {method: "POST", headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({skills: $("skills").value.split(",").map(s => s.trim()).filter(Boolean), location: $("loc").value, seniority: $("sen").value, k: Number($("k").value)})});
+</script>
+</body>
+</html>

@@ -267,6 +267,8 @@ Responses also carry `X-Cache` (HIT, MISS or BYPASS) and `X-Process-Time-ms` hea
 
 **Tests:** `python tests/test_api.py` checks the ranking, health check, 404 and 422 errors, a cache hit on repeat, that a changed model or data version causes a miss, expiry, the new-profile path and the reload endpoint.
 
+**Live timing note** (`python scripts/measure_cache.py --url <live url>`, 100 candidates each requested twice, against the deployed service): server-side time was a median of 1.43 ms for the first request and 0.82 ms for the repeat (about 1.7 times faster; p95 2.05 ms vs 1.08 ms). From my laptop the repeat request took a median of 279 ms, almost all of it network time, so the cache saving is small compared with the internet round trip.
+
 ### Deploying on Render (free web service)
 
 1. Push the repository to GitHub, then on render.com choose **New, Web Service** and select this repository.
@@ -274,7 +276,7 @@ Responses also carry `X-Cache` (HIT, MISS or BYPASS) and `X-Process-Time-ms` hea
 3. **Start command:** `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
 4. Instance type **Free**. Optional environment variable `ADMIN_TOKEN` enables `/admin/reload`.
 
-The free tier sleeps after about 15 minutes without traffic, so the first request after a pause can take up to a minute. If the live service is unavailable, a 2 to 3 minute screen recording of the service running locally is linked here: so.
+The free tier sleeps after about 15 minutes without traffic, so the first request after a pause can take up to a minute. A screen recording is not needed while the Render service is up.
 
 ## Roadmap
 

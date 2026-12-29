@@ -21,6 +21,9 @@ python src/evaluate_task3.py              # content features + cold start (Task 
 python tests/test_cold_start.py           # a candidate with no history still gets a list
 python src/tune.py                        # Task 4: tuning log, alternatives, saved model
 python tests/test_model_io.py             # saved model loads and matches the data version
+uvicorn api.main:app --reload             # Task 5: start the API at http://127.0.0.1:8000
+python tests/test_api.py                  # API checks (ranking, errors, cache)
+python scripts/measure_cache.py           # cache timing note
 ```
 
 `src/generate_data.py` uses a fixed seed (default 42), so running it twice produces identical files in `data/`.
@@ -35,13 +38,16 @@ To open the notebook: `pip install jupyter` and open `notebooks/02_baseline_vs_c
 | 2 | Popularity baseline and collaborative filtering | Done |
 | 3 | Content features and cold-start candidates | Done |
 | 4 | Tuning and architecture decision record | Done |
-| 5 | Cached FastAPI service with logging | Planned |
+| 5 | Cached FastAPI service with logging | Done |
 | 6 | Model card, quality review and handover | Planned |
 
 ## Repository structure
 
 ```
 talenthub-recommender/
+├── api/
+│   ├── main.py                    # FastAPI service: endpoints, cache, logging
+│   └── static/index.html          # consultant page (enter a candidate id)
 ├── data/                          # generated CSVs
 │   ├── candidates.csv
 │   ├── roles.csv
@@ -59,6 +65,8 @@ talenthub-recommender/
 │   ├── 02_baseline_vs_cf.ipynb    # baseline vs collaborative filtering
 │   ├── 03_content_and_cold_start.ipynb  # content features and cold start
 │   └── 04_tuning_and_decision.ipynb     # tuning table, alternatives, saved model
+├── scripts/
+│   └── measure_cache.py           # first request vs repeat request timing
 ├── src/
 │   ├── generate_data.py           # seeded sample data generator
 │   ├── metrics.py                 # precision@k, recall@k
@@ -73,7 +81,8 @@ talenthub-recommender/
 │   └── evaluate_task3.py          # validation-based weights, test comparison, cold start
 ├── tests/
 │   ├── test_cold_start.py         # no-history candidates get a ranked list
-│   └── test_model_io.py           # saved model loads and matches the data version
+│   ├── test_model_io.py           # saved model loads and matches the data version
+│   └── test_api.py                # API checks
 ├── index.html                     # project landing page
 ├── requirements.txt
 └── README.md
@@ -216,10 +225,60 @@ model.recommend_one(None, {"skills": "python|sql", "location": "Lahore", "senior
 
 To rebuild the model with your own Python and package versions (the results are deterministic), run `python src/tune.py`. `python tests/test_model_io.py` checks that the saved model loads and that the data has not changed since it was saved.
 
+## API (Task 5)
+
+A FastAPI service wraps the saved model (`models/hybrid_v1.joblib`), which is loaded once at startup.
+
+**Live service:** https://talenthub-recommender-api.onrender.com (free Render web service; the first request after a pause can take about a minute) · **Consultant page:** `/` · **Interactive docs:** `/docs`
+
+```bash
+pip install -r requirements.txt
+uvicorn api.main:app --reload        # then open http://127.0.0.1:8000
+```
+
+| Endpoint | What it does |
+|----------|--------------|
+| `GET /` | Page where a consultant enters a candidate id (C0001 to C0300) and sees the ranked roles, a cache badge and the timing |
+| `GET /recommend/{candidate_id}?k=5` | Ranked open roles (1 to 50) with title, location, seniority, score and a breakdown of why (skill overlap, location, level, collaborative signal) |
+| `POST /recommend/profile` | Ranked roles for a new person with no id: `{"skills": ["python", "sql"], "location": "Lahore", "seniority": "junior", "k": 5}` |
+| `GET /health` | Status, model version, data version, whether the data still matches the model, cache statistics, uptime |
+| `POST /admin/reload` | Reloads the model from disk and clears the cache (needs the `ADMIN_TOKEN` environment variable and an `X-Admin-Token` header) |
+
+**Errors are clear and consistent** (JSON with `error`, `message` and often a `hint`):
+- unknown candidate id such as `C9999`: **404**, "No candidate with id C9999. Ids run from C0001 to C0300." with a hint to use the profile endpoint
+- malformed id (`abc`), `k` outside 1 to 50, empty skills or an unknown seniority: **422**, naming the field (`problems: [{"field": "seniority", ...}]`)
+- unusual but valid values (a skill no role asks for, a location we do not have) return **200** with a `warnings` list instead of failing
+
+**Cache.** In memory, per candidate id and `k`, with a 5 minute expiry and at most 1,000 entries (`CACHE_TTL_SECONDS`, `CACHE_MAX_ENTRIES`). The cache key is `(model version, data version, candidate id, k)`. The model version is a hash of the model file and the data version is the hash recorded when the model was saved, so after a new model or new data an old entry can never be served: the key no longer matches. `/health` shows both versions, and the data check warns if the CSV files changed since the model was trained. Profile requests are not cached.
+
+**Logging.** One line per request (console and `logs/api.log`) with method, path, status, latency and cache result. First request for a candidate, then the same request again, from a real run:
+
+```
+GET /recommend/C0010?k=3 status=200 latency_ms=1.93 cache=MISS
+GET /recommend/C0010?k=3 status=200 latency_ms=0.62 cache=HIT
+GET /recommend/C9999 status=404 latency_ms=0.47 cache=-
+GET /recommend/xyz status=422 latency_ms=0.36 cache=-
+POST /recommend/profile status=200 latency_ms=8.90 cache=BYPASS
+```
+
+Responses also carry `X-Cache` (HIT, MISS or BYPASS) and `X-Process-Time-ms` headers.
+
+**Timing note** (`python scripts/measure_cache.py`, 100 candidates each requested twice, in process): median server-side time 1.04 ms for the first request and 0.62 ms for the repeat (about 1.7 times faster; p95 1.34 ms vs 0.88 ms). The saving is small in absolute terms because the model is small (120 roles, scoring all 300 candidates takes about 3 ms), so the cache matters more for the pattern than for speed today. Run the script with `--url <live url>` to measure the deployed service; over the internet, network time dominates.
+
+**Tests:** `python tests/test_api.py` checks the ranking, health check, 404 and 422 errors, a cache hit on repeat, that a changed model or data version causes a miss, expiry, the new-profile path and the reload endpoint.
+
+### Deploying on Render (free web service)
+
+1. Push the repository to GitHub, then on render.com choose **New, Web Service** and select this repository.
+2. **Build command:** `pip install -r requirements.txt && python src/tune.py` (rebuilds the model on the host so it matches the host's Python and package versions; the result is deterministic).
+3. **Start command:** `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
+4. Instance type **Free**. Optional environment variable `ADMIN_TOKEN` enables `/admin/reload`.
+
+The free tier sleeps after about 15 minutes without traffic, so the first request after a pause can take up to a minute. If the live service is unavailable, a 2 to 3 minute screen recording of the service running locally is linked here: so.
+
 ## Roadmap
 
-1. FastAPI service with caching, health check and request logging
-2. Model card, quality review and handover documentation
+1. Model card, quality review and handover documentation
 
 ## Author
 

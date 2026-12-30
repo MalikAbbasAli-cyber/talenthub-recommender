@@ -37,7 +37,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
 <header>
 <h1>TalentHub Job Recommender</h1>
 <p>Ranks open roles for a candidate profile, so consultants start from a shortlist instead of a blank page.</p>
-<span class="tag">Tasks 1 to 4 of 6 complete · sample data only</span>
+<span class="tag">All 6 tasks complete · sample data only</span>
 </header>
 
 <section>
@@ -90,6 +90,18 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
 </section>
 
 <section>
+<h2>Try it and read the handover</h2>
+<p>The recommender is served by a cached FastAPI service with a health check, clear errors and request logging. Enter a candidate id from C0001 to C0300 on the live page.</p>
+<ul>
+<li><a href="https://talenthub-recommender-api.onrender.com">Live demo</a> (free host: the first request after a pause can take about a minute)</li>
+<li><a href="https://github.com/MalikAbbasAli-cyber/talenthub-recommender/blob/main/docs/MODEL_CARD.md">Model card</a>: data, results next to the baseline, limitations and fairness risks</li>
+<li><a href="https://github.com/MalikAbbasAli-cyber/talenthub-recommender/blob/main/docs/REVIEW.md">Review note</a>: checks made and fixes applied</li>
+<li><a href="https://github.com/MalikAbbasAli-cyber/talenthub-recommender/blob/main/docs/adr/0001-hybrid-recommender.md">Architecture decision record</a></li>
+</ul>
+<p style="margin-bottom:0;color:var(--muted);font-size:.9rem">Prototype on generated sample data only; not for real hiring decisions.</p>
+</section>
+
+<section>
 <h2>Project status</h2>
 <div class="scroll"><table>
 <tr><th>#</th><th>Task</th><th>Status</th></tr>
@@ -97,8 +109,8 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;text-align:center}
 <tr><td>2</td><td>Popularity baseline and collaborative filtering</td><td><span class="pill done">Done</span></td></tr>
 <tr><td>3</td><td>Content features and cold-start candidates</td><td><span class="pill done">Done</span></td></tr>
 <tr><td>4</td><td>Tuning and architecture decision record</td><td><span class="pill done">Done</span></td></tr>
-<tr><td>5</td><td>Cached FastAPI service with logging</td><td><span class="pill plan">Planned</span></td></tr>
-<tr><td>6</td><td>Model card, quality review and handover</td><td><span class="pill plan">Planned</span></td></tr>
+<tr><td>5</td><td>Cached FastAPI service with logging</td><td><span class="pill done">Done</span></td></tr>
+<tr><td>6</td><td>Model card, quality review and handover</td><td><span class="pill done">Done</span></td></tr>
 </table></div>
 </section>
 

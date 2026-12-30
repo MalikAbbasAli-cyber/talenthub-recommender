@@ -1,0 +1,13 @@
+dimension,group,share_of_open_roles,share_of_top5_slots
+role location,Lahore,0.242,0.24
+role location,Islamabad,0.225,0.217
+role location,Karachi,0.183,0.181
+role location,Rawalpindi,0.175,0.148
+role location,Peshawar,0.1,0.083
+role location,Remote,0.075,0.131
+role seniority,mid,0.4,0.403
+role seniority,junior,0.283,0.323
+role seniority,senior,0.25,0.237
+role seniority,lead,0.067,0.037
+concentration,distinct roles shown in any top-5 / all roles,1.0,0.967
+concentration,share of top-5 slots taken by the 10 most shown roles,0.083,0.176

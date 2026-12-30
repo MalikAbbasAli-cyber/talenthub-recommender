@@ -1,0 +1,12 @@
+dimension,group,candidates_scored,precision@5,recall@10,recall@10_ci95_low,recall@10_ci95_high,gap_vs_all,too_small_to_read
+all,all candidates,157,0.11,0.648,0.576,0.712,0.0,False
+candidate location,Islamabad,30,0.107,0.744,0.611,0.856,0.097,False
+candidate location,Karachi,34,0.118,0.603,0.461,0.745,-0.045,False
+candidate location,Lahore,43,0.093,0.616,0.488,0.744,-0.031,False
+candidate location,Peshawar,11,0.164,0.848,0.712,0.97,0.201,True
+candidate location,Rawalpindi,27,0.081,0.574,0.389,0.759,-0.073,True
+candidate location,Remote,12,0.167,0.625,0.417,0.833,-0.023,True
+candidate seniority,junior,59,0.115,0.723,0.619,0.822,0.076,False
+candidate seniority,lead,8,0.075,0.583,0.25,0.875,-0.064,True
+candidate seniority,mid,60,0.107,0.589,0.492,0.689,-0.059,False
+candidate seniority,senior,30,0.113,0.633,0.467,0.783,-0.014,False

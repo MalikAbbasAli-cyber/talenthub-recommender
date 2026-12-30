@@ -78,6 +78,30 @@ fresh(); client.get("/recommend/C0004?k=5"); assert main.cache.stats()["size"] =
 ok = client.post("/admin/reload", headers={"X-Admin-Token": "secret"}); assert ok.status_code == 200 and main.cache.stats()["size"] == 0
 os.environ.pop("ADMIN_TOKEN")
 
-# 9. the consultant page is served
+# 9. review fixes: skill length limit, security header, log lines cannot be forged, token compare
+e = client.post("/recommend/profile", json={"skills": ["x" * 41], "location": "Lahore", "seniority": "mid"})
+assert e.status_code == 422 and e.json()["problems"][0]["field"] == "skills", e.json()
+assert client.get("/health").headers["x-content-type-options"] == "nosniff"
+import asyncio, logging
+class Catch(logging.Handler):
+    def __init__(self): super().__init__(); self.lines = []
+    def emit(self, record): self.lines.append(record.getMessage())
+catch = Catch(); main.logger.addHandler(catch)
+async def raw_get(path):                       # call the app directly so the path reaches the log untouched
+    scope = {"type": "http", "method": "GET", "path": path, "raw_path": path.encode(), "query_string": b"", "headers": [],
+             "server": ("t", 80), "client": ("1.2.3.4", 1), "scheme": "http", "http_version": "1.1", "root_path": ""}
+    async def receive(): return {"type": "http.request", "body": b"", "more_body": False}
+    async def send(message): pass
+    await main.app(scope, receive, send)
+asyncio.run(raw_get("/a\x1b[31mRED"));  asyncio.run(raw_get("/a\u202eevil"))
+main.logger.removeHandler(catch)
+assert len(catch.lines) == 2 and all("\x1b" not in l and "\u202e" not in l for l in catch.lines), catch.lines   # no raw control characters
+assert "\\x1b" in catch.lines[0] and "\\u202e" in catch.lines[1], catch.lines                              # they are escaped instead
+os.environ["ADMIN_TOKEN"] = "secret"
+assert client.post("/admin/reload", headers={"X-Admin-Token": "secret-but-longer"}).status_code == 401
+assert client.post("/admin/reload").status_code == 401
+os.environ.pop("ADMIN_TOKEN")
+
+# 10. the consultant page is served
 assert client.get("/").status_code == 200 and "Candidate" in client.get("/").text
 print("All API checks passed")

@@ -8,6 +8,7 @@ The versions come from the saved model, so a new model or new data can never be 
 from an old cache entry. Every request is logged with latency and cache HIT/MISS.
 """
 import hashlib
+import hmac
 import logging
 import os
 import sys
@@ -120,6 +121,8 @@ class Profile(BaseModel):
         v = [s.strip().lower() for s in v if s and s.strip()]
         if not v:
             raise ValueError("give at least one skill")
+        if any(len(s) > 40 for s in v):
+            raise ValueError("each skill must be at most 40 characters")
         return v
 
 
@@ -133,6 +136,11 @@ def _items(recs):
                     "why": {"collaborative": round(r["collaborative"], 3), "skill_overlap": round(r["skill_overlap"], 3),
                             "location_match": r["location_match"], "seniority_match": r["seniority_match"]}})
     return out
+
+
+def _safe(text):
+    """Escape control characters so a crafted URL cannot forge extra log lines."""
+    return text.encode("unicode_escape").decode("ascii")
 
 
 def _error(status, code, message, hint=None, **extra):
@@ -172,8 +180,9 @@ async def log_requests(request: Request, call_next):
     cache_state = getattr(request.state, "cache", "-")
     response.headers["X-Process-Time-ms"] = f"{ms:.2f}"
     response.headers["X-Cache"] = cache_state
+    response.headers["X-Content-Type-Options"] = "nosniff"
     query = f"?{request.url.query}" if request.url.query else ""
-    logger.info("%s %s%s status=%d latency_ms=%.2f cache=%s", request.method, request.url.path, query,
+    logger.info("%s %s%s status=%d latency_ms=%.2f cache=%s", request.method, _safe(request.url.path), _safe(query),
                 response.status_code, ms, cache_state)
     return response
 
@@ -226,7 +235,7 @@ def reload_model(x_admin_token: str = Header(None)):
     token = os.getenv("ADMIN_TOKEN")
     if not token:
         raise HTTPException(403, detail={"error": "admin_disabled", "message": "Set the ADMIN_TOKEN environment variable to enable reload."})
-    if x_admin_token != token:
+    if not hmac.compare_digest((x_admin_token or "").encode(), token.encode()):
         raise HTTPException(401, detail={"error": "unauthorized", "message": "Missing or wrong X-Admin-Token header."})
     old = state.model_version
     state.load(); cache.clear()

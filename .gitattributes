@@ -1,0 +1,4 @@
+# Keep line endings the same on every machine so files do not show as modified.
+* text=auto eol=lf
+*.joblib binary
+*.png binary

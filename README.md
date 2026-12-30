@@ -107,7 +107,7 @@ GET /recommend/C9999 status=404 latency_ms=0.47 cache=-
 ```
 **Timing note** (deployed service, 100 candidates each requested twice): server-side median 1.43 ms for the first request and 0.82 ms for the repeat (1.7 times faster). From a laptop the repeat took a median of 279 ms, almost all network time. The saving is small because the model is small.
 
-**Last checked on the live service:** 2026-12-30, `/health` reported `status: ok`, `data_matches_model: true`, cache hits  and misses  since the service last started (the counters reset whenever the free host restarts).
+**Last checked on the live service:** 2026-12-30. The `/health` endpoint returned `status: ok` and `data_matches_model: true`. The service reported 300 candidates, 120 roles, and cache hits and misses of 0 each at the time of checking. Cache counters reset whenever the free host restarts.
 
 ## Deploying
 **Render (free web service, used for the live demo).** Build command `pip install -r requirements.txt && python src/tune.py` (rebuilds the model on the host so it matches the host's package versions), start command `uvicorn api.main:app --host 0.0.0.0 --port $PORT`, instance type Free. The free tier sleeps when idle. Optional environment variable `ADMIN_TOKEN` enables `/admin/reload`.
